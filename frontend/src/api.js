@@ -87,3 +87,13 @@ export function iniciarSesion({ correo, contrasena }) {
 export function usuarioActual(token) {
   return enviarJSON('/api/v1/usuarios/yo', undefined, token)
 }
+
+// Pide el enlace de recuperación. El servidor responde igual exista o no la cuenta: { mensaje }.
+export function solicitarRecuperacion(correo) {
+  return enviarJSON('/api/v1/recuperaciones', { correo })
+}
+
+// Fija la nueva contraseña con el token que llegó en el enlace del correo: { mensaje }.
+export function restablecerContrasena({ token, contrasena }) {
+  return enviarJSON('/api/v1/recuperaciones/confirmar', { token, contrasena })
+}

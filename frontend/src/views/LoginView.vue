@@ -103,8 +103,8 @@ async function submit() {
       <!-- Acción principal para enviar las credenciales de acceso. -->
       <button class="button" type="submit" :disabled="sending">{{ sending ? 'Verificando…' : 'Entrar a mi cuenta' }} <span>→</span></button>
 
-      <!-- Enlace visual de recuperación; todavía no tiene una pantalla propia. -->
-      <RouterLink class="forgot-link" to="/acceso">¿Olvidaste tu contraseña?</RouterLink>
+      <!-- Recuperación de contraseña por correo. -->
+      <RouterLink class="forgot-link" to="/recuperar">¿Olvidaste tu contraseña?</RouterLink>
     </form>
   </AuthLayout>
 </template>

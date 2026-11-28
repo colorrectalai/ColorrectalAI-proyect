@@ -73,3 +73,16 @@ class Sesion(BaseModel):
     tipo: Literal["bearer"] = "bearer"
     expira_en_s: int = Field(description="Segundos de validez del token")
     usuario: Usuario
+
+
+class SolicitudRecuperacion(BaseModel):
+    correo: str = Field(max_length=200)
+
+
+class ConfirmarRecuperacion(BaseModel):
+    token: str = Field(max_length=256)
+    contrasena: str = Field(max_length=256)
+
+
+class Mensaje(BaseModel):
+    mensaje: str

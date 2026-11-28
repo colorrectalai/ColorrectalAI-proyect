@@ -3,6 +3,8 @@ import HomeView from '../views/HomeView.vue'
 import DashboardView from '../views/DashboardView.vue'
 import LoginView from '../views/LoginView.vue'
 import RegisterView from '../views/RegisterView.vue'
+import RecoverView from '../views/RecoverView.vue'
+import ResetView from '../views/ResetView.vue'
 import LoadingView from '../views/LoadingView.vue'
 import UploadView from '../views/UploadView.vue'
 import ResultsView from '../views/ResultsView.vue'
@@ -25,6 +27,9 @@ export default createRouter({
     { path: '/inicio', name: 'dashboard', component: DashboardView },
     { path: '/acceso', name: 'login', component: LoginView },
     { path: '/registro', name: 'register', component: RegisterView },
+    // Recuperación de contraseña: pedir el enlace y fijar la nueva clave con el token del correo.
+    { path: '/recuperar', name: 'recover', component: RecoverView },
+    { path: '/restablecer', name: 'reset', component: ResetView },
 
     // Flujo de carga, análisis simulado y revisión de resultados.
     { path: '/carga', name: 'upload', component: UploadView },

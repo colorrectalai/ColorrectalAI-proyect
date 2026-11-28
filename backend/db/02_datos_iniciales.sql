@@ -28,7 +28,9 @@ INSERT INTO catalogo_error (codigo_interno, codigo_http, mensaje_es) VALUES
     ('ERROR_HTTP',               400, 'No se pudo procesar la solicitud.'),
     ('MODELO_NO_LISTO',          503, 'El modelo aún se está cargando.'),
     ('SIN_CUPO',                 503, 'El servicio está ocupado.'),
-    ('ERROR_INTERNO',            500, 'Ocurrió un error interno al procesar la imagen.')
+    ('ERROR_INTERNO',            500, 'Ocurrió un error interno al procesar la imagen.'),
+    ('CORREO_NO_DISPONIBLE',     503, 'La recuperación de contraseña no está disponible.'),
+    ('ENLACE_INVALIDO',          400, 'El enlace de recuperación no es válido o venció.')
 ON CONFLICT (codigo_interno) DO NOTHING;
 
 -- Métricas que se registran en las evaluaciones

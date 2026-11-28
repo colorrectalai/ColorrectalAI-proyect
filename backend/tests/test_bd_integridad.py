@@ -147,7 +147,7 @@ def test_vistas_de_consulta_calculan_bien(cliente_bd):
 
 
 @requiere_bd
-@pytest.mark.parametrize("tabla,cantidad", [("catalogo_error", 13), ("metrica", 14), ("centro_origen", 6),
+@pytest.mark.parametrize("tabla,cantidad", [("catalogo_error", 15), ("metrica", 14), ("centro_origen", 6),
                                             ("clase_deteccion", 1), ("dataset", 1), ("particion_dataset", 1)])
 def test_datos_iniciales(cliente_bd, tabla, cantidad):
     assert ejecutar(f"SELECT count(*) FROM {tabla}")[0][0] == cantidad

@@ -90,8 +90,8 @@ def _consulta(sql):
 def test_arranque_crea_esquema_datos_y_modelo_activo(cliente_bd):
     tablas = _consulta("SELECT count(*) FROM information_schema.tables "
                        "WHERE table_schema='public' AND table_type='BASE TABLE'")[0][0]
-    assert tablas == 18
-    assert _consulta("SELECT count(*) FROM catalogo_error")[0][0] == 13
+    assert tablas == 19                      # 18 del diseño + recuperacion_contrasena
+    assert _consulta("SELECT count(*) FROM catalogo_error")[0][0] == 15
     activos = _consulta("SELECT version, sha256_pesos FROM version_modelo WHERE estado='activo'")
     assert activos == [("prueba-0.1", SHA_FALSO)]
     assert _consulta("SELECT count(*) FROM v_metricas_modelo WHERE version='baseline-0.1'")[0][0] == 12
