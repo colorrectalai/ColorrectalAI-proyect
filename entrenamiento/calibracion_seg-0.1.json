@@ -1,0 +1,16 @@
+{
+  "modelo_version": "seg-0.1",
+  "modelo_sha256": "61bec40566c15624f8319af8e9da197a06c24424f51c7956e21d70ef632ef603",
+  "fecha": "2026-11-28",
+  "metodo": "ECE con 10 intervalos; calibración de Platt (regresión logística sobre logit(confianza)) ajustada SOLO con el grupo de validación C5 y evaluada en el grupo de prueba C6",
+  "prevalencia_de_polipos": {"val_C5": 0.219, "test_C6": 0.783},
+  "ECE": {"val_C5_sin_calibrar": 0.053, "test_C6_sin_calibrar": 0.287, "test_C6_con_platt_de_C5": 0.197},
+  "brier": {"test_C6_sin_calibrar": 0.189, "test_C6_con_platt_de_C5": 0.138},
+  "fiabilidad_test_C6": [
+    {"confianza": "[0, 0.25)", "imagenes": 186, "fraccion_con_polipo": 0.41, "confianza_media": 0.04},
+    {"confianza": "[0.25, 0.5)", "imagenes": 43, "fraccion_con_polipo": 0.93, "confianza_media": 0.38},
+    {"confianza": "[0.5, 0.75)", "imagenes": 77, "fraccion_con_polipo": 1.0, "confianza_media": 0.65},
+    {"confianza": "[0.75, 1]", "imagenes": 214, "fraccion_con_polipo": 1.0, "confianza_media": 0.86}
+  ],
+  "conclusion": "El modelo está calibrado dentro de la distribución de validación (C5, ECE 0,053 ≤ 0,10), pero en el centro C6 es subconfiado: con confianza entre 0,25 y 0,5 acierta el 93 %. La diferencia se explica por el cambio de prevalencia entre centros (22 % frente a 78 %). La calibración de Platt aprendida en C5 reduce el ECE en C6 a 0,197 (aún sobre la tolerancia de 0,15) y deja el Brier en 0,138 (meta ≤ 0,15). Se reporta como limitación de generalización entre centros (riesgo R07)."
+}
