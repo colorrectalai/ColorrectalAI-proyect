@@ -1,4 +1,5 @@
 <script setup>
+import { explicarResultado } from '../explicacion'
 import { computed, onBeforeUnmount, reactive, ref, watch } from 'vue'
 import { ArrowRight, FileImage, Images, Info, ScanSearch, TriangleAlert } from '@lucide/vue'
 import { estado } from '../store'
@@ -311,6 +312,12 @@ onBeforeUnmount(cerrarVisor)
               <div><small>Tiempo de procesamiento</small><strong>{{ resultadoActual.respuesta.metricas.latencia_ms }} ms</strong></div>
             </article>
           </div>
+
+          <!-- Explicación en lenguaje sencillo (mejora de la evaluación de usabilidad). -->
+          <section class="plain-explanation" aria-labelledby="plain-explanation-title">
+            <h3 id="plain-explanation-title">¿Qué significa este resultado?</h3>
+            <p>{{ explicarResultado(resultadoActual.respuesta) }}</p>
+          </section>
 
           <div v-if="resultadoActual.respuesta.rois.length" class="roi-list">
             <h3>Regiones señaladas</h3>
@@ -1735,6 +1742,25 @@ onBeforeUnmount(cerrarVisor)
 .row-action svg {
   width: 14px;
   height: 14px;
+}
+
+/* Explicación en lenguaje sencillo del resultado individual. */
+.plain-explanation {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-left: 3px solid var(--brand);
+  border-radius: 8px;
+  background: var(--brand-soft);
+}
+
+.plain-explanation h3 {
+  margin: 0 0 6px;
+  font-size: 0.95rem;
+}
+
+.plain-explanation p {
+  margin: 0;
+  line-height: 1.5;
 }
 
 /* Acciones y aviso final compartidos por ambos modos. */
