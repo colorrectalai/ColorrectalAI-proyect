@@ -4,7 +4,7 @@
 
 Proyecto académico de la asignatura **Gestión de Proyectos de TI** — Ingeniería de Sistemas, Universidad Santiago de Cali (USC), 2026.
 
-![Estado](https://img.shields.io/badge/estado-v0.2.2%20pre--release-yellow)
+![Estado](https://img.shields.io/badge/estado-v1.0.0-brightgreen)
 ![Tipo](https://img.shields.io/badge/tipo-proyecto%20acad%C3%A9mico-blue)
 ![Vue](https://img.shields.io/badge/Vue-3-42b883?logo=vue.js&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?logo=fastapi&logoColor=white)
@@ -87,16 +87,21 @@ flowchart LR
 
 ## Estado de la versión
 
-**v0.2.2 (pre-release).** Versión publicada en Railway desde `main`. El flujo completo funciona en producción, pero la versión **todavía no cumple el criterio de salida de QA**: quedan dos defectos altos, ambos del modelo y sus datos. El detalle está en [`pruebas/`](pruebas/).
+**v1.0.0.** Versión final del proyecto, publicada en Railway desde `main`. Cumple el criterio de salida de QA (ciclo 4, 29/11/2026): 0 defectos críticos o altos abiertos y los 18 requisitos Must verificados. El detalle está en [`pruebas/2026-11-29_ciclo4_todo.md`](pruebas/2026-11-29_ciclo4_todo.md).
 
 | Módulo | Estado |
 |---|---|
-| Frontend | ✅ Funcional; contraste WCAG AA, carga múltiple, comparación visual e historial local |
-| API de inferencia | ✅ Funcional (p95 local 0.87 s con el modelo de segmentación) |
-| Modelo YOLO | 🟡 Segmentación `seg-0.1` (Release v0.2.0); faltan su cuaderno y sus métricas (Dice, IoU, ECE) |
+| Frontend | ✅ Funcional en computador y celular; contraste WCAG AA, carga múltiple, comparación visual, historial local y explicación en lenguaje sencillo |
+| API de inferencia | ✅ Funcional (p95 local 0.31 s; 2.15 s con 5 usuarios simultáneos) |
+| Modelo YOLO | ✅ Segmentación `seg-0.1` (Release con SHA-256): sensibilidad 0.811, especificidad 0.965, mAP@0.5 0.731, Dice 0.681 en el centro C6. Reproducido por otro integrante (mAP@0.5 0.7203 frente a 0.7277) |
 | Base de datos | ✅ PostgreSQL en Railway, con migración y datos iniciales automáticos |
-| Registro de usuarios | ✅ Registro, inicio de sesión y recuperación de contraseña por correo; contraseña con hash scrypt |
-| Pruebas QA | 🟡 Ciclo 3: 23 de 32 casos aprobados, 12 de 17 defectos cerrados · **466 pruebas automatizadas** en el CI de `develop` (274 backend, 117 frontend, 75 de extremo a extremo en Chrome, Firefox y Edge) |
+| Registro de usuarios | ✅ Registro con tipo de usuario, inicio de sesión y recuperación de contraseña por correo; contraseña con hash scrypt |
+| Usabilidad | ✅ SUS medio 83.1 (9 respuestas); 5 de 5 participantes completaron la tarea sin ayuda |
+| Pruebas QA | ✅ Ciclo 4: HUMO, CP-01..CP-16 y CF-01..CF-06 aprobados; 18 de 20 defectos cerrados · **471 pruebas automatizadas** en el CI (274 backend, 122 frontend, 75 de extremo a extremo en Chrome, Firefox y Edge) |
+
+**Limitaciones conocidas:**
+- **Calibración de la confianza (DEF-18):** el ECE es 0.287 en el centro de prueba C6 (meta 0.10), por el cambio de prevalencia entre centros; con Platt baja a 0.197. La confianza mostrada no debe leerse como una probabilidad exacta.
+- **Recuperación de contraseña (DEF-20):** requiere configurar el servicio de correo en Railway (`CORREO_REMITENTE` y `BREVO_API_KEY`, o `SMTP_HOST`, `SMTP_USUARIO` y `SMTP_CONTRASENA`, además de `URL_FRONTEND`). Sin esas variables la API responde 503 con un mensaje en español.
 
 ## Estructura del repositorio
 
@@ -237,7 +242,7 @@ La **Matriz de Trazabilidad de Requisitos** vincula cada requisito con su caso d
 - **Ramas:** solo tres ramas permanentes: `develop` (desarrollo) → `qa` (pruebas) → `main` (versiones etiquetadas, la que publica Railway). Todo cambio entra por *pull request* y las ramas de trabajo se borran al fusionarse.
 - **Contribuir:** cada integrante trabaja en `develop` de su *fork* y abre un *pull request* hacia `develop` de este repositorio.
 - **Commits:** formato [Conventional Commits](https://www.conventionalcommits.org/es/) (`feat`, `fix`, `docs`, `test`, `refactor`, `chore`, `ci`).
-- **Versiones:** cada paso a `main` se etiqueta (`vX.Y.Z`) y el modelo se publica en el Release con su SHA-256. Versión actual: **v0.2.2**.
+- **Versiones:** cada paso a `main` se etiqueta (`vX.Y.Z`) y el modelo se publica en el Release con su SHA-256. Versión actual: **v1.0.0**.
 
 ## Documentación
 
