@@ -97,11 +97,10 @@ flowchart LR
 | Base de datos | ✅ PostgreSQL en Railway, con migración y datos iniciales automáticos |
 | Registro de usuarios | ✅ Registro con tipo de usuario, inicio de sesión y recuperación de contraseña por correo; contraseña con hash scrypt |
 | Usabilidad | ✅ SUS medio 83.1 (9 respuestas); 5 de 5 participantes completaron la tarea sin ayuda |
-| Pruebas QA | ✅ Ciclo 4: HUMO, CP-01..CP-16 y CF-01..CF-06 aprobados; 20 de 20 defectos cerrados (2 aceptados como limitaciones conocidas) · **471 pruebas automatizadas** en el CI (274 backend, 122 frontend, 75 de extremo a extremo en Chrome, Firefox y Edge) |
+| Pruebas QA | ✅ Ciclo 4: HUMO, CP-01..CP-16 y CF-01..CF-06 aprobados; 20 de 20 defectos cerrados (1 aceptado como limitación conocida) · **471 pruebas automatizadas** en el CI (274 backend, 122 frontend, 75 de extremo a extremo en Chrome, Firefox y Edge) |
 
 **Limitaciones conocidas:**
 - **Calibración de la confianza (DEF-18):** el ECE es 0.287 en el centro de prueba C6 (meta 0.10), por el cambio de prevalencia entre centros; con Platt baja a 0.197. La confianza mostrada no debe leerse como una probabilidad exacta.
-- **Recuperación de contraseña (DEF-20):** requiere configurar el servicio de correo en Railway (`CORREO_REMITENTE` y `BREVO_API_KEY`, o `SMTP_HOST`, `SMTP_USUARIO` y `SMTP_CONTRASENA`, además de `URL_FRONTEND`). Sin esas variables la API responde 503 con un mensaje en español.
 
 ## Estructura del repositorio
 
