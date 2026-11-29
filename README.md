@@ -95,8 +95,8 @@ flowchart LR
 | API de inferencia | ✅ Funcional (p95 local 0.87 s con el modelo de segmentación) |
 | Modelo YOLO | 🟡 Segmentación `seg-0.1` (Release v0.2.0); faltan su cuaderno y sus métricas (Dice, IoU, ECE) |
 | Base de datos | ✅ PostgreSQL en Railway, con migración y datos iniciales automáticos |
-| Registro de usuarios | ✅ Registro e inicio de sesión reales; contraseña con hash scrypt |
-| Pruebas QA | 🟡 Ciclo 3: 23 de 32 casos aprobados, 12 de 16 defectos cerrados · **429 pruebas automatizadas** en el CI (248 backend, 106 frontend, 75 de extremo a extremo en Chrome, Firefox y Edge) |
+| Registro de usuarios | ✅ Registro, inicio de sesión y recuperación de contraseña por correo; contraseña con hash scrypt |
+| Pruebas QA | 🟡 Ciclo 3: 23 de 32 casos aprobados, 12 de 17 defectos cerrados · **466 pruebas automatizadas** en el CI de `develop` (274 backend, 117 frontend, 75 de extremo a extremo en Chrome, Firefox y Edge) |
 
 ## Estructura del repositorio
 
@@ -149,6 +149,8 @@ Documentación interactiva de la API: <http://localhost:8000/docs>
 | POST | `/api/v1/usuarios` | Crea una cuenta (nombre, correo, contraseña ≥ 8, aceptación del aviso) y devuelve la sesión |
 | POST | `/api/v1/sesiones` | Inicia sesión con correo y contraseña |
 | GET | `/api/v1/usuarios/yo` | Datos del usuario de la sesión (`Authorization: Bearer`) |
+| POST | `/api/v1/recuperaciones` | Envía al correo registrado un enlace para crear una nueva contraseña (vence en 30 min, un solo uso) |
+| POST | `/api/v1/recuperaciones/confirmar` | Fija la nueva contraseña con el token del enlace |
 
 ### Frontend
 

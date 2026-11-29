@@ -1,0 +1,53 @@
+{
+  "por_grupo": {
+    "train": {
+      "imagenes": 4825,
+      "con_polipo": 2507
+    },
+    "val": {
+      "imagenes": 939,
+      "con_polipo": 206
+    },
+    "test": {
+      "imagenes": 520,
+      "con_polipo": 407
+    }
+  },
+  "por_grupo_y_centro": {
+    "test/C6": {
+      "imagenes": 520,
+      "con_polipo": 407
+    },
+    "train/C1": {
+      "imagenes": 256,
+      "con_polipo": 251
+    },
+    "train/C2": {
+      "imagenes": 301,
+      "con_polipo": 269
+    },
+    "train/C3": {
+      "imagenes": 456,
+      "con_polipo": 455
+    },
+    "train/C4": {
+      "imagenes": 227,
+      "con_polipo": 146
+    },
+    "train/SIN_CENTRO": {
+      "imagenes": 3585,
+      "con_polipo": 1386
+    },
+    "val/C5": {
+      "imagenes": 939,
+      "con_polipo": 206
+    }
+  },
+  "positivas_con_mascara": 3761,
+  "negativas": 2523,
+  "mascaras_sin_regiones_validas": 641,
+  "descartadas": 6378,
+  "descartes_por_motivo": {
+    "sin máscara y fuera de una carpeta de negativas": 6378
+  }
+}
