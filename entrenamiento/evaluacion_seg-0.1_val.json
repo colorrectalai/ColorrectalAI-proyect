@@ -1,0 +1,41 @@
+{
+  "fecha": "2026-11-28T17:18:22",
+  "modelo_version": "seg-0.1",
+  "modelo_sha256": "61bec40566c15624f8319af8e9da197a06c24424f51c7956e21d70ef632ef603",
+  "grupo": "val (centro C5), partición por centro del cuaderno",
+  "umbral_confianza": 0.25,
+  "umbral_iou_nms": 0.45,
+  "tuberia": "backend/ia: preprocesar -> ONNX Runtime CPU -> decodificar_seg -> construir_mascara",
+  "metricas_por_imagen": {
+    "imagenes": 939,
+    "con_polipo": 206,
+    "VP": 164,
+    "FP": 44,
+    "VN": 689,
+    "FN": 42,
+    "sensibilidad": 0.7961,
+    "especificidad": 0.94,
+    "precision": 0.7885,
+    "F1": 0.7923,
+    "ROC_AUC": 0.9504,
+    "PR_AUC": 0.8922,
+    "brier": 0.0686,
+    "ECE": 0.0535
+  },
+  "metricas_deteccion": {
+    "mAP50": 0.6046
+  },
+  "metricas_segmentacion": {
+    "imagenes_con_polipo": 206,
+    "dice_medio": 0.5983,
+    "iou_medio": 0.5308,
+    "dice_global": 0.7909,
+    "iou_global": 0.6541
+  },
+  "entorno": {
+    "python": "3.12.14",
+    "cpu": "x86_64",
+    "segundos": 256.3
+  },
+  "aviso": "Resultados experimentales con fines académicos. No constituyen diagnóstico médico."
+}

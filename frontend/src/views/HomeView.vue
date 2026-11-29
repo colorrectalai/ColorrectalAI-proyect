@@ -10,7 +10,7 @@
           <h1>Explora imágenes de colonoscopia con una <span class="perspectiva">nueva perspectiva.</span></h1>
           <p>Una plataforma académica para revisar imágenes, visualizar regiones de interés y consultar resultados experimentales.</p>
           <div class="hero-actions">
-            <RouterLink class="button" to="/registro">Iniciar interpretacion <ArrowRight /></RouterLink>
+            <RouterLink class="button" :to="interpretationPath">Iniciar interpretación <ArrowRight /></RouterLink>
             <RouterLink class="hero-secondary" to="/#acerca">Conocer el proyecto<ArrowDown /></RouterLink>
           </div>
           <ul class="hero-features" aria-label="Características de ColorrectalAI">
@@ -58,6 +58,7 @@
         <div class="cancer-copy">
           <h2 id="cancer-title">Conociendo el cáncer colorrectal</h2>
           <p>El cáncer colorrectal es el tercer tipo de cáncer más común y la segunda causa de muerte relacionada con cáncer en el mundo. Afecta el colon o el recto y es más frecuente después de los 50 años, aunque también puede presentarse en personas más jóvenes. La detección temprana mejora las posibilidades de tratamiento.</p>
+          <img class="cancer-image cancer-image-responsive" src="https://magazine.medlineplus.gov/images/uploads/main_images/ColorectalCancer.jpg" alt="Imagen informativa sobre el cáncer colorrectal, publicada por MedlinePlus Magazine" loading="lazy" />
           <h3>Síntomas habituales</h3>
           <ul class="symptom-list">
             <li v-for="symptom in symptoms" :key="symptom">{{ symptom }}</li>
@@ -66,17 +67,22 @@
           <a class=" hero-secondary more-info-link" href="https://www.who.int/news-room/fact-sheets/detail/colorectal-cancer" target="_blank" rel="noopener noreferrer">Más información <span aria-hidden="true">→</span></a>
         </div>
 
-        <img class="cancer-image" src="https://magazine.medlineplus.gov/images/uploads/main_images/ColorectalCancer.jpg" alt="Imagen informativa sobre el cáncer colorrectal, publicada por MedlinePlus Magazine" loading="lazy" />
+        <img class="cancer-image cancer-image-desktop" src="https://magazine.medlineplus.gov/images/uploads/main_images/ColorectalCancer.jpg" alt="Imagen informativa sobre el cáncer colorrectal, publicada por MedlinePlus Magazine" loading="lazy" />
       </div>
     </section>
 
     <!-- Presentación breve del propósito y la tecnología del proyecto. -->
     <section class="public-band project-band" id="acerca" aria-labelledby="project-title">
-      <img class="big-logo" src="/img/LogoColorrectalAI.png" alt="logo del proyecto" />
-      <div class="project-inner">
-        <div class="project-copy">
-          <h2 id="project-title">¿Qué es ColorrectalAI?</h2>
-          <p>ColorrectalAI es una herramienta académica experimental de asistencia analítica que utiliza un modelo de inteligencia artificial basado en arquitectura YOLO para procesar imágenes de colonoscopia. El sistema busca identificar regiones de interés (ROI), estimar probabilidades asociadas a sus salidas y mostrar métricas experimentales de confianza para facilitar su exploración visual.</p>
+      <div class="project-content">
+        <video class="project-video" poster="/img/Fondo3.png" controls preload="metadata" playsinline aria-label="Video de presentación del proyecto ColorrectalAI">
+          <source src="/videos/presentacion-colorrectalai.mp4" type="video/mp4" />
+          Tu navegador no admite la reproducción de video.
+        </video>
+        <div class="project-inner">
+          <div class="project-copy">
+            <h2 id="project-title">¿Qué es ColorrectalAI?</h2>
+            <p>ColorrectalAI es una herramienta académica experimental de asistencia analítica que utiliza un modelo de inteligencia artificial basado en arquitectura YOLO para procesar imágenes de colonoscopia. El sistema busca identificar regiones de interés (ROI), estimar probabilidades asociadas a sus salidas y mostrar métricas experimentales de confianza para facilitar su exploración visual.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -142,12 +148,16 @@
 
 <script setup>
 // Reutiliza la marca compartida y mantiene en datos los textos repetidos de estas secciones.
-import { onMounted, onUnmounted } from 'vue'
+import { computed, onMounted, onUnmounted } from 'vue'
 import BrandLogo from '../components/BrandLogo.vue'
 import { ArrowRight, ArrowDown } from '@lucide/vue'
 import { workflowSteps } from '../data/workflowSteps'
+import { sesionActiva } from '../userProfile'
 
 let sectionRevealObserver
+const interpretationPath = computed(() =>
+  sesionActiva.value ? '/carga' : '/acceso',
+)
 
 onMounted(() => {
   const sections = document.querySelectorAll('.public-home > section, .public-home > footer')
@@ -408,6 +418,7 @@ const resultLimits = [
   border-radius: 12px;
   margin-left: 70px;
 }
+.cancer-image-responsive { display: none; }
 
 .section-eyebrow {
   margin: 0 0 9px;
@@ -439,7 +450,11 @@ const resultLimits = [
 }
 .project-band {
   scroll-margin-top: 96px;
-  height: 400px;
+  display: flex;
+  align-items: center;
+  min-height: 0;
+  height: auto;
+  padding: 40px clamp(28px, 5vw, 72px);
   position: relative;   /* Referencia para atrapar al pseudoelemento */
   isolation: isolate;   /* Evita que el fondo se esconda detrás del body */
   overflow: hidden;     /* Recorta los bordes blancos que deja el desenfoque */
@@ -454,22 +469,33 @@ const resultLimits = [
   filter: blur(1px);
   opacity: 0.3;
 }
+.project-content {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+  width: min(1296px, 100%);
+  margin: 0 auto;
+}
 .project-inner {
-  display: flex;             /* 👈 Activa align-items y justify-content */
-  flex-direction: column;    /* 👈 Mantiene los textos uno debajo del otro */
-  justify-content: center;   /* 👈 Centra el contenido de arriba a abajo */
-  align-items: flex-start;   /* 👈 Mantiene el texto alineado a la izquierda (usa 'center' si lo quieres centrado) */
-
-  width: 500px;
-  height: 100%;
-  margin-left: 720px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  margin: 0;
 }
 
 .big-logo {
-  position: absolute;
-  height: 300px;
-  margin-top: 50px;
-  margin-left: 200px;
+  position: relative;
+  display: block;
+  width: min(100%, 220px);
+  height: auto;
+  margin: 0 auto;
+  object-fit: contain;
 }
 .project-brand-panel :deep(.brand-emblem) {
   width: 56px;
@@ -487,6 +513,10 @@ const resultLimits = [
 }
 .project-copy h2 {
   color: #fff;
+}
+.project-copy {
+  width: 100%;
+  text-align: left;
 }
 .exploration-inner {
   padding: 43px 0 50px;
@@ -608,14 +638,15 @@ const resultLimits = [
 @media (max-width: 850px) {
 
   .cancer-inner { grid-template-columns: 1fr 1fr; gap: 24px; }
-  .project-inner, .limits-inner { gap: 28px; }
+  .project-content { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+  .project-inner { gap: 18px; }
+  .limits-inner { gap: 28px; }
   .exploration-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 620px) {
 
-  .cancer-inner, .project-inner, .limits-inner { grid-template-columns: 1fr; }
+  .cancer-inner, .limits-inner { grid-template-columns: 1fr; }
   .cancer-inner { gap: 24px; padding: 32px 0; }
-  .project-inner { gap: 22px; padding: 28px 0; }
   .project-band { scroll-margin-top: 120px; }
   .project-brand-panel { min-height: 125px; }
   .exploration-inner { padding: 32px 0 36px; }
@@ -676,12 +707,25 @@ const resultLimits = [
   text-decoration: none;
   font-size: 12px;
 }
-.project-copy > p:last-child {
+.project-copy > p {
   max-width: 720px;
   margin: 13px 0 0;
   color: #d5e2f0;
   line-height: 1.65;
   font-size: 17px;
+}
+.project-video {
+  display: block;
+  justify-self: center;
+  width: min(100%, 720px);
+  min-width: 0;
+  aspect-ratio: 16 / 9;
+  margin: 0;
+  border: 1px solid rgb(129 197 238 / 38%);
+  border-radius: 12px;
+  background: #00152b;
+  box-shadow: 0 16px 38px rgb(0 9 24 / 28%);
+  object-fit: contain;
 }
 .exploration-heading > p {
   max-width: 500px;
@@ -787,6 +831,9 @@ const resultLimits = [
   margin: 0;
   padding: 0;
 }
+.public-band.project-band {
+  padding: 48px clamp(28px, 5vw, 72px);
+}
 @media (max-width: 900px) {
   .public-home { --home-gutter: 24px; }
   .home-hero-inner {
@@ -816,5 +863,72 @@ const resultLimits = [
     width: 36px;
     height: 36px;
   }
+}
+
+/* En móvil, las secciones informativas usan el ancho disponible sin desplazamientos laterales. */
+@media (max-width: 850px) {
+  .cancer-inner { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .cancer-copy { padding-left: 0; }
+  .cancer-image-desktop { display: none; }
+  .cancer-image-responsive {
+    display: block;
+    width: min(62%, 260px);
+    max-width: 100%;
+    max-height: 210px;
+    margin: 18px auto 8px;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center;
+  }
+  .hero-features {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 12px;
+  }
+  .hero-feature {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    text-align: center;
+  }
+  .public-band.project-band {
+    min-height: 0;
+    padding: 36px 24px;
+  }
+  .project-content { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+  .big-logo { width: min(180px, 78%); }
+  .project-inner { width: 100%; height: auto; margin: 0; }
+  .exploration-grid { height: auto; grid-auto-rows: 1fr; }
+}
+@media (max-width: 620px) {
+  .public-home { padding-top: 0; }
+  .home-hero { min-height: 0; }
+  .home-hero-image { display: none; }
+  .home-copy { width: 100%; max-width: 100%; padding: 24px 0 0; }
+  .home-copy h1 { font-size: clamp(32px, 9vw, 40px); letter-spacing: -1px; }
+  .home-copy > p:not(.hero-note) { max-width: 38ch; font-size: 16px; line-height: 1.55; }
+  .hero-actions { align-items: stretch; flex-direction: column; gap: 10px; }
+  .hero-actions > * { width: 100%; justify-content: center; }
+  .hero-features { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .hero-feature { font-size: 12px; }
+  .cancer-inner, .limits-inner { grid-template-columns: minmax(0, 1fr); }
+  .public-band.project-band { min-height: 0; padding: 32px 15px; }
+  .project-content { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .big-logo { width: min(160px, 48vw); margin: 0 auto; }
+  .project-inner { width: 100%; margin: 0; gap: 14px; text-align: left; }
+  .project-copy { text-align: left; }
+  .cancer-image-responsive { width: min(68%, 245px); max-height: 185px; margin: 14px auto 6px; }
+  .cancer-copy h2, .project-copy h2, .exploration-heading h2, .limits-intro h2 { font-size: 25px; }
+  .cancer-copy > p:not(.section-eyebrow):not(.symptom-note), .project-copy > p { font-size: 15px; }
+  .symptom-list { font-size: 14px; }
+  .exploration-grid { height: auto; grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; gap: 12px; padding-top: 14px; }
+  .exploration-card { min-height: 0; height: auto; padding: 16px; }
+  .exploration-card > p { font-size: 14px; }
+  .limits-list { min-width: 0; }
+  .start-heading .button { width: 100%; }
+  .academic-notice { font-size: 12px; }
 }
 </style>

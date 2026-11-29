@@ -52,6 +52,7 @@ class NuevoUsuario(BaseModel):
     nombre: str = Field(max_length=200)
     correo: str = Field(max_length=200)
     contrasena: str = Field(max_length=256)
+    tipo_usuario: str | None = Field(None, max_length=40)
     acepta_aviso: bool = False
 
 
@@ -64,6 +65,7 @@ class Usuario(BaseModel):
     id: int
     nombre: str
     correo: str
+    tipo_usuario: str
 
 
 class Sesion(BaseModel):
@@ -71,3 +73,16 @@ class Sesion(BaseModel):
     tipo: Literal["bearer"] = "bearer"
     expira_en_s: int = Field(description="Segundos de validez del token")
     usuario: Usuario
+
+
+class SolicitudRecuperacion(BaseModel):
+    correo: str = Field(max_length=200)
+
+
+class ConfirmarRecuperacion(BaseModel):
+    token: str = Field(max_length=256)
+    contrasena: str = Field(max_length=256)
+
+
+class Mensaje(BaseModel):
+    mensaje: str

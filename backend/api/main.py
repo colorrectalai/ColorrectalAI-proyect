@@ -24,6 +24,7 @@ from .errores import (ErrorAPI, manejar_error_api, manejar_error_interno,
                       manejar_http, manejar_validacion)
 from .esquemas import EstadoSalud, RespuestaInferencia
 from .servicio_inferencia import analizar
+from .recuperacion import router as router_recuperacion
 from .usuarios import router as router_usuarios
 from .validacion import validar_imagen
  
@@ -63,7 +64,7 @@ def _datos_archivo(datos, img):
  
 def crear_app(cfg=None, modelo=None) -> FastAPI:
     cfg = cfg or cargar_config()
-    app = FastAPI(title="ColorrectalAI · API de inferencia", version="0.2.2",
+    app = FastAPI(title="ColorrectalAI · API de inferencia", version="1.0.0",
                   description="Uso académico y experimental. No es un dispositivo médico.",
                   lifespan=ciclo_vida)
     app.state.cfg = cfg
@@ -77,6 +78,7 @@ def crear_app(cfg=None, modelo=None) -> FastAPI:
     app.add_exception_handler(Exception, manejar_error_interno)
  
     app.include_router(router_usuarios)
+    app.include_router(router_recuperacion)
 
     @app.get("/api/v1/salud", response_model=EstadoSalud, tags=["estado"])
     def salud():
