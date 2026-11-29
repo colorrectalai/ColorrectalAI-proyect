@@ -36,7 +36,40 @@
 
 - **Tarea completada sin ayuda:** 5 de 5 participantes (100 %; meta de CP-15: 80 %).
 - **Percepción general:** favorable en los cinco perfiles.
-- **Cuestionario SUS:** no se aplicó en esta sesión, así que no hay puntaje SUS. La evaluación es cualitativa.
+- **Cuestionario SUS:** se aplicó el 29/11/2026 (ver la sección siguiente); SUS medio **83,1** (meta de CP-15: 68).
 - **Mejora propuesta:** agregar una explicación en lenguaje sencillo del resultado (clasificación, confianza y región).
+
+## Cuestionario SUS (29/11/2026)
+
+- **Instrumento:** System Usability Scale (10 afirmaciones, escala de 1 a 5) en Google Forms, aplicado después de usar la plataforma en Railway (`develop@7c4a2e7`).
+- **Respuestas:** 9. Cada persona escribió su propio código; hay códigos repetidos (tres «P06») y dos sin el prefijo P («01», «02»), así que no se puede asegurar que sean 9 personas distintas. Se incluyen todas tal como llegaron.
+- **Cálculo:** impares = respuesta − 1; pares = 5 − respuesta; suma × 2,5.
+
+| Código | Tipo de usuario | Dispositivo | P1 | P2 | P3 | P4 | P5 | P6 | P7 | P8 | P9 | P10 | SUS |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 01 | Otro | Computador | 5 | 1 | 5 | 1 | 5 | 1 | 5 | 1 | 5 | 1 | 100,0 |
+| 02 | Estudiante | Computador | 4 | 1 | 5 | 1 | 4 | 2 | 5 | 1 | 5 | 4 | 85,0 |
+| P01 | Profesional | Computador | 4 | 1 | 3 | 2 | 4 | 1 | 4 | 1 | 5 | 2 | 82,5 |
+| P06 | Estudiante | Computador | 5 | 1 | 5 | 5 | 5 | 1 | 5 | 1 | 1 | 1 | 80,0 |
+| P02 | Estudiante | Celular | 5 | 1 | 1 | 2 | 5 | 1 | 4 | 5 | 5 | 2 | 72,5 |
+| P03 | Otro | Celular | 3 | 3 | 2 | 3 | 5 | 1 | 4 | 3 | 5 | 2 | 67,5 |
+| p06 | Estudiante | Computador | 5 | 1 | 5 | 1 | 4 | 1 | 4 | 1 | 4 | 1 | 92,5 |
+| P06 | Estudiante | Celular | 4 | 2 | 4 | 1 | 5 | 1 | 5 | 1 | 4 | 1 | 90,0 |
+| P04 | Estudiante | Computador | 4 | 1 | 4 | 1 | 5 | 2 | 4 | 5 | 4 | 1 | 77,5 |
+
+| Indicador | Valor |
+| --- | --- |
+| SUS medio | **83,1** |
+| Mediana | 82,5 |
+| Desviación estándar | 10,1 |
+| Mínimo y máximo | 67,5 y 100 |
+| IC 95 % (t de Student, n = 9) | 75,3 a 90,8 |
+
+- **Mejor valorado:** funciones bien integradas (P5, media 4,7) y pocas inconsistencias (P6, media 1,2).
+- **Más bajo:** facilidad de uso (P3, media 3,8) y «muy difícil de usar» (P8, media 2,1). Las tres respuestas desde celular promedian 76,7 frente a 86,2 desde computador.
+- **Respuestas contradictorias:** P02 marcó 1 en «fácil de usar» y 5 en «muy difícil de usar»; P04 y el primer P06 tienen pares parecidos. Es probable que hayan confundido el sentido de las afirmaciones negativas; no se corrigieron.
+- **Comentarios:** «bastante dinámica» y «Bueno en términos generales».
+
+**CP-15: aprobada.** SUS medio 83,1 ≥ 68 y 5 de 5 participantes completaron la tarea sin ayuda.
 
 > Resultado académico y experimental. La plataforma no constituye un diagnóstico médico.
