@@ -6,13 +6,18 @@ import { estado } from '../store'
 
 const router = useRouter()
 const isDragging = ref(false)
+const rejectedNames = ref([])
 
 // Cada vez que se entra a la vista se inicia una carga nueva, incluso si se llega desde el historial.
 estado.archivos = []
 
-// Incorpora archivos JPG o PNG, evita duplicados y limita cada interpretación a diez imágenes.
+// Incorpora JPG o PNG, avisa de los formatos rechazados y limita cada interpretación a diez imágenes.
 const addFiles = (files) => {
-  const nuevas = [...files].filter(
+  const seleccion = [...files]
+  rejectedNames.value = seleccion
+    .filter((file) => !['image/jpeg', 'image/png'].includes(file.type))
+    .map((file) => file.name)
+  const nuevas = seleccion.filter(
     (file) =>
       ['image/jpeg', 'image/png'].includes(file.type) &&
       !estado.archivos.some((actual) => actual.name === file.name && actual.size === file.size),
@@ -106,6 +111,15 @@ const iniciar = () => router.push('/analizando')
             Seleccionar imágenes
           </label>
           <small class="format-note">Formatos admitidos: JPG o PNG · Hasta 10 imágenes</small>
+        </div>
+
+        <!-- Avisa cuando el selector o el arrastre incluyen archivos de otro formato. -->
+        <div v-if="rejectedNames.length" class="format-alert" role="alert">
+          <Info aria-hidden="true" />
+          <p>
+            <strong>{{ rejectedNames.length === 1 ? 'Archivo no admitido' : 'Archivos no admitidos' }}</strong>
+            {{ rejectedNames.slice(0, 3).join(', ') }}{{ rejectedNames.length > 3 ? ` y ${rejectedNames.length - 3} más` : '' }}. Solo se aceptan imágenes JPG o PNG.
+          </p>
         </div>
 
         <!-- Archivos seleccionados con una acción individual para quitarlos. -->
@@ -319,6 +333,30 @@ const iniciar = () => router.push('/analizando')
   color: var(--muted);
   font-size: 13px;
 }
+
+.format-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 12px 14px;
+  border: 1px solid #eeb8a7;
+  border-radius: 10px;
+  background: #fff5f1;
+  color: #8b3525;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.format-alert svg {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+}
+
+.format-alert p { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+.format-alert strong { display: block; }
 
 /* Lista compacta para confirmar las imágenes antes de iniciar. */
 .file-list {
